@@ -41,6 +41,28 @@ impl Day for Day1 {
     }
 
     fn part2(&self) {
-        todo!()
+        let mut map = HashMap::new();
+
+        for nom in self.numbers.iter() {
+            *map.entry(nom).or_insert(0u32) += 1;
+        }
+
+        let sorted = {
+            let mut v: Vec<_> = map.into_iter().collect();
+            v.sort_by_key(|(_, occurrences)| *occurrences);
+            v
+        };
+
+        let (_, third_lowest_occurrences) = sorted[2];
+        let top_three: Vec<_> = sorted
+            .iter()
+            .filter(|(_, times)| *times <= third_lowest_occurrences)
+            .collect();
+
+        assert_eq!(top_three.len(), 3);
+
+        let result = top_three.iter().fold(1, |result, (id, _)| result * **id);
+
+        dbg!(result);
     }
 }
