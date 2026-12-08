@@ -13,7 +13,7 @@ impl Day for Day1 {
         }
     }
 
-    fn part1(&self) {
+    fn part1(&mut self) {
         // I considered doing some weird btreemap or binaryheap bullshit here but let's just map and loop
         let mut map = HashMap::new();
 
@@ -40,7 +40,7 @@ impl Day for Day1 {
         dbg!(result);
     }
 
-    fn part2(&self) {
+    fn part2(&mut self) {
         let mut map = HashMap::new();
 
         for nom in self.numbers.iter() {
