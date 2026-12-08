@@ -7,7 +7,7 @@ pub struct Day2 {
     distance_walked: u32,
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 enum Waypoint {
     Red,
     Orange,
@@ -62,7 +62,9 @@ impl Day for Day2 {
     }
 
     fn part2(&mut self) {
-        todo!()
+        self.walk_maxxing();
+
+        dbg!(self.distance_walked);
     }
 }
 
@@ -78,6 +80,62 @@ impl Day2 {
                 }
             }
         }
+    }
+
+    fn walk_maxxing(&mut self) {
+        while let Some(next) = self.best_next() {
+            self.distance_walked += self.distance_for(&next);
+            self.position = next.clone();
+
+            self.extricate(next);
+        }
+    }
+
+    fn extricate(&mut self, color: Waypoint) {
+        let pos = self
+            .waypoints
+            .iter()
+            .position(|c| *c == color)
+            .expect("pass a color inside");
+
+        self.waypoints.remove(pos);
+    }
+
+    fn best_next(&self) -> Option<Waypoint> {
+        let available_colors: Vec<_> = [
+            Waypoint::Red,
+            Waypoint::Orange,
+            Waypoint::Yellow,
+            Waypoint::Green,
+            Waypoint::Blue,
+            Waypoint::Violet,
+        ]
+        .into_iter()
+        .filter(|waypoint| self.waypoints.contains(waypoint))
+        .collect();
+
+        let best_next = available_colors
+            .iter()
+            .map(|color| (color, self.distance_for(color)))
+            .max_by_key(|(_, score)| *score);
+
+        best_next.map(|(color, _)| color.clone())
+    }
+
+    fn distance_for(&self, waypoint: &Waypoint) -> u32 {
+        let mut position = self.position.clone();
+        let mut distance_walked = 0;
+
+        loop {
+            position = position.next();
+            distance_walked += 1;
+
+            if position == *waypoint {
+                break;
+            }
+        }
+
+        distance_walked
     }
 }
 
@@ -95,5 +153,15 @@ mod tests {
 
         assert_eq!(day.position, Waypoint::Blue);
         assert_eq!(day.distance_walked, 16);
+    }
+
+    #[test]
+    fn test2() {
+        let mut day = day2::Day2::from_text("rybryb");
+
+        day.walk_maxxing();
+
+        assert_eq!(day.position, Waypoint::Yellow);
+        assert_eq!(day.distance_walked, 32);
     }
 }
