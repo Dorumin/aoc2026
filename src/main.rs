@@ -5,6 +5,7 @@ static PROJECT_DIR: Dir<'_> = include_dir!("inputs");
 
 mod day1;
 mod day2;
+mod day3;
 
 fn main() {
     let day: u32 = std::env::args()
@@ -30,6 +31,7 @@ fn main() {
     let day: &mut dyn Day = match day {
         1 => &mut day1::Day1::from_text(&file_contents_text),
         2 => &mut day2::Day2::from_text(&file_contents_text),
+        3 => &mut day3::Day3::from_text(&file_contents_text),
         _ => panic!("No matching day implemented"),
     };
 
