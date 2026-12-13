@@ -7,6 +7,7 @@ mod day1;
 mod day2;
 mod day3;
 mod day4;
+mod day5;
 
 fn main() {
     let day: u32 = std::env::args()
@@ -34,6 +35,7 @@ fn main() {
         2 => &mut day2::Day2::from_text(&file_contents_text),
         3 => &mut day3::Day3::from_text(&file_contents_text),
         4 => &mut day4::Day4::from_text(&file_contents_text),
+        5 => &mut day5::Day5::from_text(&file_contents_text),
         _ => panic!("No matching day implemented"),
     };
 
