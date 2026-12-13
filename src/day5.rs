@@ -70,6 +70,32 @@ impl Day5 {
                 ops.iter().fold(self.state, |n, button| button.apply(n))
             })
     }
+
+    fn pontificate(&self, max_v: i64) -> HashSet<i64> {
+        let mut states = HashSet::from([self.state]);
+
+        loop {
+            let start_len = states.len();
+
+            for state in states.iter().cloned().collect::<Vec<_>>() {
+                for button in self.buttons.iter() {
+                    let next = button.apply(state);
+
+                    if next > max_v {
+                        continue;
+                    }
+
+                    states.insert(next);
+                }
+            }
+
+            if states.len() == start_len {
+                break;
+            }
+        }
+
+        states
+    }
 }
 
 impl Day for Day5 {
@@ -94,7 +120,7 @@ impl Day for Day5 {
     }
 
     fn part2(&mut self) {
-        todo!()
+        dbg!(self.pontificate(9999).iter().sum::<i64>());
     }
 }
 
@@ -152,5 +178,14 @@ mod tests {
 
         assert_eq!(results.iter().sum::<i64>(), 4268);
         assert_eq!(results.len(), 22)
+    }
+
+    #[test]
+    fn example_part2() {
+        let day = Day5::from_text("[9] [*9] [/2] [1->9] [oct] [bksp]");
+        let results = day.pontificate(9999);
+
+        assert_eq!(results.iter().sum::<i64>(), 35332647);
+        assert_eq!(results.len(), 8040);
     }
 }
