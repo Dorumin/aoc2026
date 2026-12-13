@@ -41,19 +41,50 @@ impl Button {
         }
     }
 
-    fn apply(&self, state: i64) -> i64 {
+    fn apply(&self, mut state: i64) -> i64 {
         // precond: all numbers but `state` are single-digit
         match self {
             Button::Append(n) => state * 10 + n,
             Button::Mul(n) => state * n,
             Button::Div(n) => state / n,
-            // homework: loop over digits with math and sub
-            Button::Replace(a, b) => state
-                .to_string()
-                .replace(&a.to_string(), &b.to_string())
-                .parse()
-                .unwrap(),
-            Button::Octal => format!("{state:o}").parse().unwrap(),
+            Button::Replace(a, b) => {
+                let mut scratch = 0;
+                let mut mul = 1;
+
+                loop {
+                    let digit = state % 10;
+                    state /= 10;
+
+                    if digit == *a {
+                        scratch += b * mul;
+                    } else {
+                        scratch += digit * mul;
+                    }
+
+                    mul *= 10;
+
+                    // Must be at the end of loop {} and not in while for Replace(0, 8).apply(0)
+                    if state == 0 {
+                        break;
+                    }
+                }
+
+                scratch
+            }
+            Button::Octal => {
+                // thanks gemini
+                let mut octal = 0;
+                let mut place = 1;
+
+                while state > 0 {
+                    let remainder = state % 8;
+                    octal += remainder * place;
+                    state /= 8;
+                    place *= 10;
+                }
+
+                octal
+            }
             Button::Backspace => state / 10,
         }
     }
